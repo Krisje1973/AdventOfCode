@@ -1,4 +1,5 @@
 import functools
+from pathlib import Path
 from functools import cache
 from collections import defaultdict,deque 
 from collections.abc import Iterable
@@ -523,6 +524,15 @@ class NeighbourghType(Enum):
         EXCLUDEDIAGONALS = 2
         ONLYDIAGIONALS = 3
 
+class Solution(Enum):
+        SOLUTION1 = 1
+        SOLUTION2 = 2
+        ALL = 3
+
+class FileName(Enum):
+        INPUT = 'input.txt'
+        INPUT_EX = 'input_ex.txt'
+        
 class TupleHelper():
     def add_tuples(self,tuple1,tuple2):
         return tuple(sum(tup) for tup in zip(tuple1,  tuple2))
