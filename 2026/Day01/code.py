@@ -27,7 +27,7 @@ def first_star():
     print(answer)
 
     # One liner
-    print(math.prod(list(map(lambda i:i[0],reversed(Counter(input).most_common(3))))))
+    print(math.prod(list(map(lambda i:i[0],Counter(input).most_common(3)))))
  
 def second_star():
     if not star in [Solution.SOLUTION2,Solution.ALL]: return
