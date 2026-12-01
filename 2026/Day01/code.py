@@ -3,8 +3,8 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 from  AOCHelper import * 
 from collections import Counter
 
-star = Solution.SOLUTION2
-file = FileName.INPUT
+star = Solution.ALL
+file = FileName.INPUT_EX
 
 input = []
 def main():
@@ -25,6 +25,9 @@ def first_star():
     
     print("Result First Star")
     print(answer)
+
+    # One liner
+    print(math.prod(list(map(lambda i:i[0],reversed(Counter(input).most_common(3))))))
  
 def second_star():
     if not star in [Solution.SOLUTION2,Solution.ALL]: return
@@ -32,9 +35,12 @@ def second_star():
     ids = list(reversed(Counter(input).most_common()))
     for id in ids[0:3]:
         answer *= id[0]
-
+    
     print("Result Second Star")
     print(answer) 
+
+    # One liner
+    print(math.prod(list(map(lambda i:i[0],reversed(Counter(input).most_common())))[0:3]))
 
 if __name__ == '__main__':
     main()
