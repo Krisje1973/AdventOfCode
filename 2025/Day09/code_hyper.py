@@ -17,7 +17,7 @@ for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
     for cx in range(cx1, cx2 + 1):
         for cy in range(cy1, cy2 + 1):
             grid[cx][cy] = 1
-
+print(grid)
 outside = FloodFill(grid).get_outsides()
 
 for x in range(len(grid)):
