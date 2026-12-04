@@ -4,6 +4,7 @@ from functools import cache
 from collections import defaultdict,deque 
 from collections.abc import Iterable
 from collections import Counter
+from itertools import combinations
 import sys
 import re
 from queue import PriorityQueue
