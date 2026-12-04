@@ -4,7 +4,7 @@ from functools import cache
 from collections import defaultdict,deque 
 from collections.abc import Iterable
 from collections import Counter
-from itertools import combinations
+import itertools
 import sys
 import re
 from queue import PriorityQueue
@@ -766,8 +766,13 @@ class RegexHelper():
 
     def remove_chars(chars,line):
         output_string = re.sub(r"[\[\]]", "", line)
-    def has_repeating_pattern(self,str):
-        return bool(re.match(r'^(.+)\1+$', str))
+        
+    def get_repeating_pattern(self, value):
+        match = re.match(r'^(.+?)\1+$', value)
+        return match.group(1) if match else None
+
+    def has_repeating_pattern(self, value):
+        return self.get_repeating_pattern(value) is not None
 
 class IndexedReader():
     def __init__(self,input:str,start:int=0):
